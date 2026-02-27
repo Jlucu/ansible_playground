@@ -2,6 +2,8 @@
 - name: "Init configuration"
   hosts: all
   become: true
+  vars_files:
+  - vars/secret_vars.yml
   collections:
   - community.general.apk
   - community.general.doas

@@ -7,6 +7,4 @@
 [rocky]
 192.168.1.142
 [ubuntu]
-192.168.1.100
-[debian:children]
-ubuntu
+192.168.1.119

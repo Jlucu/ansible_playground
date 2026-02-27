@@ -1,0 +1,3 @@
+---
+ansible_become_password: "{{ alma_become_pass }}"
+ansible_ssh_pass: "{{ alma_ssh_pass }}"

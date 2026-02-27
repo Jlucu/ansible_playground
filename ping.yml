@@ -1,0 +1,22 @@
+---
+- name: testing connection
+  hosts: all
+  become: true
+  vars_files:
+    - vars/secret_vars.yml
+  tasks:
+
+    - name: "Who am I?"
+      ansible.builtin.shell: whoami
+      register: whoami_result
+
+    - name: "Am I root?"
+      ansible.builtin.shell: id -u
+      register: uid_result
+
+    - name: "Debug user"
+      ansible.builtin.debug:
+        msg: "User: {{ whoami_result.stdout }}, UID: {{ uid_result.stdout }}"
+
+    - name: Ping
+      ansible.builtin.ping:

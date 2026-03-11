@@ -4,6 +4,7 @@
   become: true
   vars_files:
   - vars/secret_vars.yml
+  - vars/sshd_config_vars.yml
   collections:
   - community.general.apk
   - community.general.doas
@@ -47,5 +48,7 @@
       when: ansible_facts['os_family'] == "Alpine"
 
     - name: "Include next tasks"
-      ansible.builtin.include_tasks:
-        tasks/service_user_passwordless.yml
+      ansible.builtin.include_tasks: "{{ item }}"
+      loop:
+        - tasks/service_user_passwordless.yml
+        - tasks/ssh_passwordless_config.yml

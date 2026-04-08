@@ -50,8 +50,8 @@
     - name: "Include next tasks"
       ansible.builtin.include_tasks: "{{ item }}"
       loop:
-        - tasks/service_user_passwordless.yml
-        - tasks/ssh_passwordless_config.yml
+        - tasks/user_create_passwordless.yml
+        - tasks/sshd_config_passwordless.yml
 
   handlers:
     - name: restart ssh service

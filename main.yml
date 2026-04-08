@@ -52,3 +52,9 @@
       loop:
         - tasks/service_user_passwordless.yml
         - tasks/ssh_passwordless_config.yml
+
+  handlers:
+    - name: restart ssh service
+      ansible.builtin.service:
+        name: "{{ 'ssh' if ansible_os_family == 'Debian' else 'sshd' }}"
+        state: restarted
